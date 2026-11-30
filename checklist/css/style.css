@@ -270,13 +270,25 @@ body {
 .form-sub { color: var(--muted); margin: 0 0 18px; font-size: 15px; }
 
 .form-frame {
-  height: 740px;
-  max-height: 72vh;
-  overflow: auto; /* <-- auto overflow: tall embeds scroll inside the card */
+ display: flex;
+  flex-wrap: wrap;        /* Optional: wraps items onto new rows */
+  
+  /* 1. Lock the layout footprint so following sections don't move */
+  height: 720px;          /* Or max-height: 150px; */
+  
+  /* 2. Allow children to spill outside the box */
+  overflow: visible;      
+  
+  /* 3. Layer it on top of the sections below */
+  position: relative;
+  z-index: 10;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #fff;
 }
+
+.sectionlock {position: relative;
+  z-index: 1;}
 
 .form-frame iframe {
   width: 100%;
