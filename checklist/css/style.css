@@ -259,7 +259,7 @@ body {
   flex-wrap: wrap;        /* Optional: wraps items onto new rows */
   
   /* 1. Lock the layout footprint so following sections don't move */
-  
+  height: 520px;          /* Or max-height: 150px; */
   /* 2. Allow children to spill outside the box */
   overflow: visible;      
   
@@ -275,7 +275,7 @@ body {
   position: relative;
   z-index: 2;
   margin-bottom: -30; /* <-- the overflow: card extends past the hero */
- margin-top 20px;
+ margin-top: -30px;
 }
 
 .form-heading { font-family: "Source Serif 4", Georgia, serif; font-size: 26px; margin: 0 0 4px; color: var(--navy); background: #ffe7a8; padding: 10px 16px; border-radius: 8px; }
@@ -286,7 +286,7 @@ body {
   flex-wrap: wrap;        /* Optional: wraps items onto new rows */
   
   /* 1. Lock the layout footprint so following sections don't move */
-  height: 720px;          /* Or max-height: 150px; */
+  height: 520px;          /* Or max-height: 150px; */
   
   /* 2. Allow children to spill outside the box */
   overflow: visible;      
