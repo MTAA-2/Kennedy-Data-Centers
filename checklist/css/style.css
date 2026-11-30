@@ -267,6 +267,7 @@ body {
   /* 3. Layer it on top of the sections below */
   position: relative;
   z-index: 10;
+  width: 100%;
   background: #fff;
   color: var(--ink);
   border-radius: 20px;
@@ -294,6 +295,7 @@ body {
   /* 3. Layer it on top of the sections below */
   position: relative;
   z-index: 10;
+  width: 100%;
   border: 1px solid var(--line);
   border-radius: 12px;
   background: #fff;
