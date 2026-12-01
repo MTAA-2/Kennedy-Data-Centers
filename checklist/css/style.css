@@ -295,12 +295,18 @@ body {
 
 .form-frame iframe {
   width: 100%;
-  /* height: auto lets the iframe's height ATTRIBUTE drive it — the MTAA
-     embed sets that attribute from the form's content height on every
-     step, so the frame (and the card above it) flex with the form.
-     The old height: 100% overrode the attribute and pinned the iframe
-     to the frame instead of the other way round. */
-  height: auto;
+  /* NO height declaration here on purpose. The MTAA embed sets the
+     iframe's height ATTRIBUTE (720px at first, then the form's content
+     height on every step via mtaa-form:resize, clamped 320-10000px),
+     and the attribute only governs when no CSS height overrides it.
+     height: auto was tried first and is WRONG for an iframe: it
+     overrides the attribute and the iframe collapses to the browser's
+     150px default, cutting the form off at the bottom. The old
+     height: 100% was wrong the other way (it pinned the iframe to the
+     frame instead of letting the embed size it). With no height set,
+     the attribute drives the iframe, and the frame and card flex
+     with it. */
+  min-height: 520px;   /* safety floor only: never collapse below this even if the attribute is missing or a step is very short */
   border: 0;
   display: block;
 }

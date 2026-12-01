@@ -34,12 +34,21 @@ hang never applied.
 - `.form-frame`: `display: flex` removed; `min-height: 590px`
   stays as the floor.
 - `.form-frame iframe`: `height: 100%` + `min-height: 520px`
-  replaced by `height: auto`, so the iframe's height attribute
-  drives it. That attribute is already set by the MTAA embed —
-  the form posts `mtaa-form:resize` on every step and the embed
-  sets the iframe height to the form's content height (clamped
-  320–10000px). No script change was needed; the CSS was the
-  thing blocking it.
+  replaced by NO height declaration at all, so the iframe's
+  height attribute drives it. That attribute is already set by
+  the MTAA embed — the form posts `mtaa-form:resize` on every
+  step and the embed sets the iframe height to the form's content
+  height (clamped 320–10000px). A `min-height: 520px` safety
+  floor stays on the iframe so it can never collapse below that
+  even if the attribute is missing or a step is very short.
+  **Correction, same day:** the first version of this fix used
+  `height: auto` on the iframe, which is wrong for an iframe — a
+  CSS height declaration overrides the height attribute, and
+  `auto` falls back to the browser's 150px default, so the form
+  was cut off after 150px (confirmed by a live inspection: the
+  iframe measured ~150px tall inside a ~589px frame). Removing
+  the height declaration entirely is the correct fix; the
+  attribute then governs.
 - `.hero-form margin-bottom`: `-30` (invalid) is now `-30px`,
   so the card hangs 15px over the section below, landing on
   that section's 50px top padding. As the card grows, the hero
