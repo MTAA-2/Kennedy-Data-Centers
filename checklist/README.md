@@ -9,12 +9,56 @@ framework format. Built from the Version A overtime build
 same embed, recolored and re-laid-out for this version.
 HTML + CSS only, no PHP.
 
+## Form-area fix — 2026-12-01 (flex height)
+
+The files in this folder are now the page's current live source
+(his uploaded index-6e5469c2.html / style-2fafdf29.css), with the
+form area fixed so the card flexes with the form.
+
+**What was wrong:** the card had a fixed `height: 520px`
+(`min-height: 590px` won, so it sat at 590px) while the iframe
+inside it is 720px tall and grows taller on long questions — so
+the form spilled out of the card's white background. Two more
+things fought the fix: the iframe's CSS `height: 100%` overrode
+the height the MTAA embed sets, and the card's `margin-bottom:
+-30` was unitless, so the browser ignored it and the intended
+hang never applied.
+
+**What changed (css/style.css only, no JS needed):**
+- `.hero-form`: the fixed `height: 520px` is gone; `min-height:
+  590px` stays as a floor while the form loads, and the card
+  grows past it. The `display: flex` / `flex-wrap` is gone too
+  (the heading, sub, frame, and privacy line now stack as normal
+  blocks), and the duplicated `position` / `z-index` lines are
+  cleaned up to one `position: relative; z-index: 10`.
+- `.form-frame`: `display: flex` removed; `min-height: 590px`
+  stays as the floor.
+- `.form-frame iframe`: `height: 100%` + `min-height: 520px`
+  replaced by `height: auto`, so the iframe's height attribute
+  drives it. That attribute is already set by the MTAA embed —
+  the form posts `mtaa-form:resize` on every step and the embed
+  sets the iframe height to the form's content height (clamped
+  320–10000px). No script change was needed; the CSS was the
+  thing blocking it.
+- `.hero-form margin-bottom`: `-30` (invalid) is now `-30px`,
+  so the card hangs 15px over the section below, landing on
+  that section's 50px top padding. As the card grows, the hero
+  grows with it and the section below reflows down, so the
+  overlap stays 15px and the card never covers the section's
+  content.
+
+**Note:** the live page's form embed is now
+**nf_24b83b6da4c142abbfbb38567eb56141** (formId 21), not the
+nf_3270a8... embed this build was first delivered with — the
+live form was swapped after publishing, and these files carry
+the current one.
+
 ## Framework carried over (unchanged)
 
 - MTAA CIPA block script in the head
 - Meta Pixel **1238664640565416** + ViewContent
-- MTAA form embed **nf_3270a8a1b0e4425cb70e9f97f2fa5a3c** in the
-  overflow form card (hangs past the hero, scrolls internally)
+- MTAA form embed (see the fix note above — now the live form
+  nf_24b83b...) in the overflow form card
 - Relative footer legal links (privacy-policy.html / disclaimer.html)
 
 ## Branding
