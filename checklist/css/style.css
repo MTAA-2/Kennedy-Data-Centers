@@ -262,7 +262,7 @@ body {
    padding), landing on that section's 50px top padding. */
 
 .hero-form {
-  min-height: 590px;   /* floor while the form loads; the card grows past this */
+  min-height: 520px;   /* floor while the form loads; the card grows past this */
   overflow: visible;
   position: relative;
   z-index: 10;
@@ -280,7 +280,7 @@ body {
 .form-sub { color: var(--muted); margin: 0 0 18px; font-size: 15px; }
 
 .form-frame {
-  min-height: 590px;   /* floor while the form loads; grows with the iframe */
+  min-height: 520px;   /* floor while the form loads; grows with the iframe */
   overflow: visible;
   position: relative;
   z-index: 10;
