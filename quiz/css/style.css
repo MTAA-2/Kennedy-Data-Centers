@@ -255,14 +255,8 @@ body {
    internally (overflow: auto) if the embed runs tall. */
 
 .hero-form {
-  display: flex;
-  flex-wrap: wrap;        /* Optional: wraps items onto new rows */
-  min-height: 590px;
-  /* 1. Lock the layout footprint so following sections don't move */
-  /* 2. Allow children to spill outside the box */
-  overflow: visible;      
-  
-  /* 3. Layer it on top of the sections below */
+  min-height: 520px;   /* floor while the form loads; the card grows past this */
+  overflow: visible;
   position: relative;
   z-index: 10;
   width: 100%;
@@ -271,26 +265,16 @@ body {
   border-radius: 20px;
   box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
   padding: 28px 28px 22px;
-  position: relative;
-  z-index: 2;
-  margin-bottom: -30; /* <-- the overflow: card extends past the hero */
- margin-top: -30px;
+  margin-top: -30px;
+  margin-bottom: -30px; /* was unitless -30 (invalid, ignored); now the hang applies */
 }
 
 .form-heading { font-family: "Source Serif 4", Georgia, serif; font-size: 26px; margin: 0 0 4px; color: var(--navy); background: #ffe7a8; padding: 10px 16px; border-radius: 8px; }
 .form-sub { color: var(--muted); margin: 0 0 18px; font-size: 15px; }
 
 .form-frame {
- display: flex;
-  flex-wrap: wrap;        /* Optional: wraps items onto new rows */
-  
-  /* 1. Lock the layout footprint so following sections don't move */
-  min-height: 590px;          /* Or max-height: 150px; */
-  
-  /* 2. Allow children to spill outside the box */
-  overflow: visible;      
-  
-  /* 3. Layer it on top of the sections below */
+  min-height: 520px;   /* floor while the form loads; grows with the iframe */
+  overflow: visible;
   position: relative;
   z-index: 10;
   width: 100%;
@@ -304,8 +288,18 @@ body {
 
 .form-frame iframe {
   width: 100%;
-  height: 100%;
-  min-height: 520px;
+  /* NO height declaration here on purpose. The MTAA embed sets the
+     iframe's height ATTRIBUTE (720px at first, then the form's content
+     height on every step via mtaa-form:resize, clamped 320-10000px),
+     and the attribute only governs when no CSS height overrides it.
+     height: auto was tried first and is WRONG for an iframe: it
+     overrides the attribute and the iframe collapses to the browser's
+     150px default, cutting the form off at the bottom. The old
+     height: 100% was wrong the other way (it pinned the iframe to the
+     frame instead of letting the embed size it). With no height set,
+     the attribute drives the iframe, and the frame and card flex
+     with it. */
+  min-height: 520px;   /* safety floor only: never collapse below this even if the attribute is missing or a step is very short */
   border: 0;
   display: block;
 }
