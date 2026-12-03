@@ -9,6 +9,24 @@ framework format. Built from the Version A overtime build
 same embed, recolored and re-laid-out for this version.
 HTML + CSS only, no PHP.
 
+## Form-area fix — re-applied 2026-12-03
+
+The Dec 1 fix was verified live ("it works!"), but the
+stylesheet he uploaded on Dec 3 (`style-34d7bef1.css`) had the
+lock back: `display: flex` + `min-height: 590px` on both
+`.hero-form` and `.form-frame`, `height: 100%` + `min-height:
+590px` on the iframe, and `margin-bottom: -30` unitless again —
+the same lock found on the wage and overtime pages on Dec 2.
+So longer questions spilled past the card instead of growing
+it. This folder now carries his current live files
+(`index-6e5469c2.html` / `style-34d7bef1.css`) with the fix
+re-applied; the CSS is byte-identical to the Dec 1 verified
+version. The stylesheet link is now `css/style.css?v=3` (the
+uploaded HTML had no version at all; the Dec 1 delivery used
+?v=2), so returning visitors fetch the new CSS instead of a
+cached locked one. After deploying, a live re-check was offered
+to confirm the form shows in full on longer steps.
+
 ## Form-area fix — 2026-12-01 (flex height)
 
 The files in this folder are now the page's current live source
