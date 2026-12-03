@@ -257,7 +257,6 @@ body {
   flex-wrap: wrap;        /* Optional: wraps items onto new rows */
   min-height: 590px;
   /* 1. Lock the layout footprint so following sections don't move */
-  height: 520px;          /* Or max-height: 150px; */
   /* 2. Allow children to spill outside the box */
   overflow: visible;      
   
