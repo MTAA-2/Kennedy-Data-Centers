@@ -551,3 +551,44 @@ body {
 
 /* "What happens next" — plain numbered list, as on this version */
 .next ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+
+/* ============================================================
+   December 2026 updates — brought up to the Denver (Wage
+   Justice Help) lander's standard, and the Version A data
+   center page's, in this page's own palette.
+   - FAQ: card Q&As (.faq-item) in this page's palette
+     (white cards, #c9bf94 borders, DM Sans questions).
+   - Hero image: the wide 16:9 data-center worker photo
+     (dc-worker-wide.webp) fills the empty space in the hero's
+     left column, below the headline and text, beside the form
+     card (desktop); below the form on mobile.
+   The pay-stub figure (.stub) is untouched.
+   ============================================================ */
+.faq-item {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 20px 22px;
+  margin: 0 0 14px;
+}
+.faq-item h3 {
+  margin: 0 0 8px;
+  font-family: "DM Sans", sans-serif;
+  font-size: 20px;
+  line-height: 1.3;
+  color: var(--navy);
+}
+.faq-item p { margin: 0; color: var(--muted); }
+.faq .center { margin-top: 24px; }
+.hero-image { margin: 0; }
+.hero-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 18px;
+  box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
+}
+@media (min-width: 901px) {
+  .hero-image { grid-column: 1; grid-row: 2; }
+  .hero-form { grid-column: 2; grid-row: 1 / span 2; }
+}
