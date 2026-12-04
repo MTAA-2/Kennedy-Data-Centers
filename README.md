@@ -7,12 +7,54 @@ converted from the client's supplied file
 (index-12.html / style-14.css lineage — the Massachusetts tobacco
 page). HTML + CSS only, no PHP.
 
+## Update — 2026-12-04: brought up to the Denver lander's standard
+
+- **Base files:** his 17:04 upload (`index-1e520359.html` /
+  `style-64e417e5.css`), the current live Version A page,
+  replacing the Nov 20 delivery + Dec 1 patch. His live edits
+  carried over: the client's pixel (249210042119489) in place of
+  the framework pixel, the form embed now nf_24b83b6d...
+  (formId 21 — the same form the checklist page runs on), the
+  "illegal to punish you" form-sub, the $100-a-day example in
+  the extra-pay lead, step 3 reading "You decide whether to
+  move forward", favicon + og:image, and the FAQ as it stands
+  live (7 questions, short "What kind of workers" answer, no
+  day-rate question).
+- **FAQ styled:** the 7 questions are now card Q&As (.faq-item)
+  in this page's own palette — #fff1e3 cards, #f2c49f borders,
+  Archivo questions — the same treatment as the wage page's FAQ.
+  The two one-word "No" answers were written out from the page's
+  own copy (employer retaliation — the form's own "illegal to
+  punish you" line; pay stubs — the form asks for no documents).
+  Section keeps `id="coverage"` (the footer links to it) and the
+  "CHECK MY OVERTIME PAY" button. The form card is untouched —
+  the Dec 1–4 flex fix is in these files as verified live
+  2026-12-04.
+- **Header phone:** now "Call Us At: **713-425-6445**" with the
+  number bold, exactly as on the wage page.
+- **Hero image:** the text-free "Bonus Left Out" ad photo fills
+  the empty space in the hero's left column, below the headline
+  and text, beside the form card (desktop); on mobile it drops
+  below the form. Uses the wide 16:9 crop `dc-worker-wide.webp`
+  (cropped from the 4:5 text-free version `dc-worker.webp`);
+  both are in this folder's root.
+- **"You May Qualify If":** the four cards are now 2 across
+  (2×2) on desktop via `#qualify .card-grid`; the extra-pay
+  section's 2-card grid is untouched, and mobile still stacks
+  to one column.
+- **Small fix:** removed a stray `"` at the end of the
+  $100-a-day example in the extra-pay lead.
+- **Stylesheet is `css/style.css?v=3`** (fresh cache-buster;
+  the live page currently links it with no version).
+
 ## Framework carried over (unchanged)
 
 - MTAA CIPA block script in the head
-- Meta Pixel **1238664640565416** + ViewContent
-- MTAA form embed **nf_3270a8a1b0e4425cb70e9f97f2fa5a3c** in the
-  overflow form card (hangs past the hero, scrolls internally)
+- Meta Pixel **249210042119489** + ViewContent (the client's
+  pixel — the live page runs on it now, see the 2026-12-04 note)
+- MTAA form embed **nf_24b83b6da4c142abbfbb38567eb56141** (formId 21)
+  in the overflow form card (hangs past the hero; the card flexes
+  with the form)
 - Relative footer legal links (privacy-policy.html / disclaimer.html)
 
 ## Branding converted to the sample's firm
@@ -66,6 +108,14 @@ the photo. Diff-verified.
    as the hero parallax background (same filename the client's
    file uses). Drop it into this folder's root.
 
+The hero figure photo is filled (2026-12-04): the wide 16:9 crop
+`dc-worker-wide.webp` (a text-free version of the "Bonus Left Out"
+ad) sits in the hero's left column below the copy on desktop and
+below the form on mobile. The 4:5 text-free version is
+`dc-worker.webp` in this folder's root. `hero-a.jpg` (the parallax
+background) is still a placeholder — the wide worker image could
+fill that slot too if he wants it.
+
 The other parallax bands point at `YOUR-IMAGE-URL-HERE` (unused on
 this page's sections, kept from the framework).
 
@@ -96,9 +146,11 @@ this page's sections, kept from the framework).
   cross-checked there. Kennedy Law Firm, LLP is the only firm
   named anywhere on the sample.
 - **Pixel:** the client's file carries its own pixel
-  (249210042119489). This build keeps our framework pixel; swap
-  the two `fbq('init', ...)` / noscript lines if this campaign
-  runs on the client's pixel instead.
+  (249210042119489), and the live page now runs on it — carried
+  over as uploaded (the Nov 20 build used the framework pixel
+  1238664640565416). If the campaign ever moves back to the
+  framework pixel, swap the two `fbq('init', ...)` / noscript
+  lines.
 - **No fee language.** The sample says nothing about fees or
   contingency, so none is claimed on this page (the framework's
   "No fee unless we win" footer line was replaced with the
