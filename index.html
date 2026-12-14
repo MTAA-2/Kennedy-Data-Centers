@@ -12,7 +12,14 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/style.css?v=3">
-  <meta property="og:image" content="https://overtimejusticehelp.com/" />
+  <meta property="og:title" content="Data Center Workers: Overtime Check | Kennedy Law Firm">
+  <meta property="og:description" content="Worked on a data center project? Got bonuses, per diem, or shift pay while working overtime? You might be owed more money. Check your overtime pay — free, takes about 1 minute.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://overtimejusticehelp.com/dc-worker-wide.webp">
+  <meta property="og:image:width" content="1296">
+  <meta property="og:image:height" content="729">
+  <meta property="og:image:alt" content="Data center worker pulling blue cables on a lift in a server hall">
+  <meta name="twitter:card" content="summary_large_image">
 <!-- MTAA CIPA Block — must come FIRST -->
 <script src="https://geo.mtaa.ai/block.js"></script>
 <!-- Meta Pixel Code -->
@@ -650,5 +657,46 @@ src="https://www.facebook.com/tr?id=249210042119489&ev=ViewContent&noscript=1"
   </div>
 </footer>
 
+
+<script>
+/* Auto-scroll to the top of the form after each question.
+   The form runs in a cross-origin MTAA iframe, so this page cannot
+   see the questions or scroll inside the frame; the embed posts
+   mtaa-form:resize whenever the form height changes, which happens
+   on every step. After the visitor has tapped into the form, a
+   height change means a new question has loaded: if the top of the
+   form card has scrolled out of view (the visitor was down at the
+   bottom of a long question), bring the card top back into view so
+   the new question starts at the top of the screen. */
+(function () {
+  var card = document.getElementById("form");
+  if (!card) return;
+  var interacted = false, lastH = 0, timer = null;
+  window.addEventListener("blur", function () {
+    var f = card.querySelector("iframe");
+    if (f && document.activeElement === f) interacted = true;
+  });
+  window.addEventListener("message", function (e) {
+    if (e.origin !== "https://forms.mtaa.ai") return;
+    var d = e.data;
+    if (!d || d.type !== "mtaa-form:resize" || typeof d.height !== "number") return;
+    var changed = lastH !== 0 && Math.abs(d.height - lastH) > 10;
+    lastH = d.height;
+    if (!interacted || !changed) return;
+    /* A step can post more than one resize; wait for it to settle,
+       then scroll once. */
+    clearTimeout(timer);
+    timer = setTimeout(function () {
+      var top = card.getBoundingClientRect().top;
+      if (top < 0) {
+        window.scrollTo({
+          top: window.scrollY + top - 12,
+          behavior: "smooth"
+        });
+      }
+    }, 150);
+  });
+})();
+</script>
 </body>
 </html>
