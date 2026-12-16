@@ -574,7 +574,7 @@ body {
   box-shadow: 0 16px 40px rgba(0, 0, 0, 0.18);
 }
 @media (min-width: 901px) {
-  .hero-image { grid-column: 1; grid-row: 2; }
+  .hero-image { grid-column: 1; grid-row: 1; }
   .hero-form { grid-column: 2; grid-row: 1 / span 2; }
   #qualify .card-grid { grid-template-columns: repeat(2, 1fr); }
 }
